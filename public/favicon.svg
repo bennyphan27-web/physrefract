@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081026" />
+      <stop offset="50%" stop-color="#051928" />
+      <stop offset="100%" stop-color="#031f24" />
+    </linearGradient>
+
+    <!-- Border Gradient -->
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Clip Path for Squircle -->
+    <clipPath id="squircle-clip">
+      <rect x="0" y="0" width="200" height="200" rx="46" ry="46" />
+    </clipPath>
+
+    <!-- Lower Refractive Medium (Water / Glass) Gradient -->
+    <linearGradient id="medium2-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Surface Interface Line Gradient -->
+    <linearGradient id="interface-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.2" />
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#a5f3fc" stop-opacity="1" />
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Incident Ray Gradient (Electric Cyan) -->
+    <linearGradient id="ray-incident" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="60%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#00f2fe" />
+    </linearGradient>
+
+    <!-- Refracted Ray Gradient (Emerald) -->
+    <linearGradient id="ray-refracted" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="60%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="deep-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Container Base with Outer Glow -->
+  <rect x="2" y="2" width="196" height="196" rx="45" ry="45" fill="url(#bg-grad)" stroke="url(#border-grad)" stroke-width="2.5" />
+
+  <!-- Clipped Interior -->
+  <g clip-path="url(#squircle-clip)">
+    <!-- Lower Refractive Medium (Môi trường 2: Nước / Thủy tinh chiết suất lớn hơn) -->
+    <rect x="0" y="100" width="200" height="100" fill="url(#medium2-grad)" />
+
+    <!-- Ambient Medium Optical Tint -->
+    <circle cx="100" cy="100" r="70" fill="#06b6d4" opacity="0.08" filter="url(#deep-glow)" />
+
+    <!-- Normal Line (Pháp tuyến NN' nét đứt) -->
+    <line x1="100" y1="24" x2="100" y2="176" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.85" />
+
+    <!-- Surface Interface (Mặt phân cách hai môi trường) -->
+    <line x1="18" y1="100" x2="182" y2="100" stroke="url(#interface-grad)" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- INCIDENT RAY (Tia tới SI: góc tới i = 45°) -->
+    <!-- Glow Underlay -->
+    <line x1="38" y1="38" x2="100" y2="100" stroke="#00f2fe" stroke-width="12" stroke-linecap="round" opacity="0.3" filter="url(#soft-glow)" />
+    <!-- Core Ray Beam -->
+    <line x1="38" y1="38" x2="100" y2="100" stroke="url(#ray-incident)" stroke-width="6.5" stroke-linecap="round" />
+    <!-- Propagation Direction Chevron (Mũi tên chỉ chiều truyền tia tới) -->
+    <path d="M 63 76 L 76 76 L 76 63" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+
+    <!-- REFRACTED RAY (Tia khúc xạ IR: lệch về phía pháp tuyến r ≈ 24°) -->
+    <!-- Glow Underlay -->
+    <line x1="100" y1="100" x2="134" y2="174" stroke="#10b981" stroke-width="12" stroke-linecap="round" opacity="0.3" filter="url(#soft-glow)" />
+    <!-- Core Ray Beam -->
+    <line x1="100" y1="100" x2="134" y2="174" stroke="url(#ray-refracted)" stroke-width="6.5" stroke-linecap="round" />
+    <!-- Propagation Direction Chevron (Mũi tên chỉ chiều truyền tia khúc xạ) -->
+    <path d="M 110 134 L 118 141 L 124 130" fill="none" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+
+    <!-- Point of Incidence I (Điểm tới tại mặt phân cách) -->
+    <circle cx="100" cy="100" r="14" fill="#38bdf8" opacity="0.4" filter="url(#soft-glow)" />
+    <circle cx="100" cy="100" r="6.5" fill="#38bdf8" />
+    <circle cx="100" cy="100" r="3" fill="#ffffff" />
+  </g>
+</svg>

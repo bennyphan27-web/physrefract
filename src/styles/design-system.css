@@ -1,0 +1,285 @@
+/* ==========================================================================
+   PHYSLAB 9 — SHARED SCIENTIFIC DASHBOARD DESIGN SYSTEM (BLUE EDITION)
+   Supports 5 ecosystem apps via [data-physlab-app]:
+   - reflect : PhysReflect (Blue)
+   - refract : PhysRefract (Cyan) [Active Template]
+   - lens    : PhysLens    (Indigo)
+   - magnify : PhysMagnify (Sky Blue)
+   - prism   : PhysPrism   (Spectrum)
+   ========================================================================== */
+
+:root,
+[data-physlab-app='refract'] {
+  /* Brand & Ecosystem Colors */
+  --pl-primary: #1557C0;
+  --pl-primary-hover: #1249A3;
+  --pl-secondary: #2878D0;
+  --pl-accent: #49A8E8;
+  --pl-accent-strong: #0284C7;
+  --pl-accent-soft: #EAF6FF;
+
+  /* Surfaces & Canvas */
+  --pl-bg: #F3F7FC;
+  --pl-bg-gradient: linear-gradient(180deg, #EAF6FF 0%, #F3F7FC 45%, #F8FBFF 100%);
+  --pl-card: #FFFFFF;
+  --pl-surface-subtle: #F7FAFE;
+  --pl-surface-muted: #EDF4FC;
+
+  /* Typography Colors */
+  --pl-heading: #17243A;
+  --pl-body: #53647D;
+  --pl-muted: #7B8CA3;
+
+  /* Borders & Hairlines */
+  --pl-border: #D9E7F5;
+  --pl-border-strong: #B6D3EE;
+
+  /* Semantic Status */
+  --pl-success: #16A36A;
+  --pl-success-soft: #ECFDF5;
+  --pl-success-border: #BCEAD5;
+  --pl-warning: #E9A23B;
+  --pl-warning-soft: #FFF8EB;
+  --pl-warning-border: #F7DCAD;
+  --pl-danger: #DC4C64;
+  --pl-danger-soft: #FFF1F3;
+  --pl-danger-border: #F7C7CF;
+
+  /* Radius Scale */
+  --pl-radius-card: 22px;
+  --pl-radius-inner: 14px;
+  --pl-radius-control: 12px;
+  --pl-radius-pill: 9999px;
+
+  /* Elevation Shadows */
+  --pl-shadow-card: 0 6px 22px -6px rgba(21, 87, 192, 0.08), 0 1px 3px 0 rgba(23, 36, 58, 0.04);
+  --pl-shadow-elevated: 0 14px 32px -10px rgba(21, 87, 192, 0.14), 0 4px 12px -2px rgba(23, 36, 58, 0.06);
+  --pl-shadow-button: 0 4px 12px -2px rgba(21, 87, 192, 0.22);
+
+  /* Typography */
+  --pl-font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --pl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Ecosystem App Accent Overrides */
+[data-physlab-app='reflect'] {
+  --pl-accent: #2878D0;
+  --pl-accent-strong: #1557C0;
+  --pl-accent-soft: #EBF3FF;
+}
+
+[data-physlab-app='lens'] {
+  --pl-accent: #4F46E5;
+  --pl-accent-strong: #4338CA;
+  --pl-accent-soft: #EEF2FF;
+}
+
+[data-physlab-app='magnify'] {
+  --pl-accent: #0EA5E9;
+  --pl-accent-strong: #0369A1;
+  --pl-accent-soft: #E0F2FE;
+}
+
+[data-physlab-app='prism'] {
+  --pl-accent: #6366F1;
+  --pl-accent-strong: #1557C0;
+  --pl-accent-soft: #EEF4FF;
+}
+
+/* Base Canvas */
+body {
+  font-family: var(--pl-font-sans);
+  background-color: var(--pl-bg);
+  color: var(--pl-heading);
+  overflow-x: hidden;
+}
+
+/* Reusable Scientific Card */
+.phys-card {
+  background-color: var(--pl-card);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-card);
+  box-shadow: var(--pl-shadow-card);
+}
+
+.phys-card-interactive {
+  background-color: var(--pl-card);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-card);
+  box-shadow: var(--pl-shadow-card);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phys-subpanel {
+  background-color: var(--pl-surface-subtle);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-inner);
+}
+
+/* Unified Button Primitives (touch-friendly >= 40px) */
+.phys-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pl-radius-control);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phys-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.phys-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.phys-btn:focus-visible {
+  outline: 2px solid var(--pl-accent);
+  outline-offset: 2px;
+}
+
+.phys-btn-primary {
+  background-color: var(--pl-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--pl-primary);
+  box-shadow: var(--pl-shadow-button);
+}
+
+.phys-btn-primary:hover:not(:disabled) {
+  background-color: var(--pl-primary-hover);
+  border-color: var(--pl-primary-hover);
+}
+
+.phys-btn-cyan {
+  background-color: var(--pl-secondary);
+  color: #FFFFFF;
+  border: 1px solid var(--pl-secondary);
+  box-shadow: 0 4px 12px -2px rgba(40, 120, 208, 0.24);
+}
+
+.phys-btn-cyan:hover:not(:disabled) {
+  background-color: var(--pl-primary);
+  border-color: var(--pl-primary);
+}
+
+.phys-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--pl-primary);
+  border: 1px solid var(--pl-border-strong);
+}
+
+.phys-btn-secondary:hover:not(:disabled) {
+  background-color: var(--pl-accent-soft);
+  border-color: var(--pl-accent);
+}
+
+.phys-btn-warning {
+  background-color: var(--pl-warning);
+  color: #FFFFFF;
+  border: 1px solid var(--pl-warning);
+}
+
+.phys-btn-warning:hover:not(:disabled) {
+  background-color: #D6902A;
+  border-color: #D6902A;
+}
+
+.phys-btn-danger {
+  background-color: var(--pl-danger);
+  color: #FFFFFF;
+  border: 1px solid var(--pl-danger);
+}
+
+.phys-btn-danger:hover:not(:disabled) {
+  background-color: #C43B52;
+  border-color: #C43B52;
+}
+
+.phys-btn-danger-soft {
+  background-color: var(--pl-danger-soft);
+  color: #B4233C;
+  border: 1px solid var(--pl-danger-border);
+}
+
+.phys-btn-danger-soft:hover:not(:disabled) {
+  background-color: #FFE2E7;
+}
+
+/* Tabular Numerals for Physical Readouts & Data Tables */
+.phys-metric {
+  font-family: var(--pl-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbar hiding for horizontal mobile tabs & stepper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scientific Range Slider */
+.phys-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: #DCEBFA;
+  outline: none;
+  cursor: pointer;
+}
+
+.phys-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--pl-primary);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(21, 87, 192, 0.35);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.phys-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.phys-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--pl-primary);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(21, 87, 192, 0.35);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
