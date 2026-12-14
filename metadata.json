@@ -1,0 +1,6 @@
+{
+  "name": "PHYSLAB 9 - Phòng Thí Nghiệm Khúc Xạ Ánh Sáng",
+  "description": "Mô phỏng thí nghiệm tương tác bài Khúc xạ ánh sáng cho học sinh: dự đoán, điều chỉnh góc tới, quan sát tia khúc xạ thời gian thực, đo đạc và khám phá định luật khúc xạ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
